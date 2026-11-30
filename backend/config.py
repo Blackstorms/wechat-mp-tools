@@ -171,7 +171,7 @@ def get_random_subdomain() -> str:
 
 
 def get_proxy_config() -> dict:
-    """获取代理配置 (如果为空则自动添加用户提供的 6 个优质代理)"""
+    """获取代理配置 (仅首次运行时自动添加内置的种子代理节点)"""
     default = {
         "enabled": False,
         "type": "http",        # http / https / socks5
@@ -197,9 +197,10 @@ def get_proxy_config() -> dict:
     for key, val in default.items():
         if key not in config:
             config[key] = val
-            
-    # 如果代理池列表为空，自动写入用户代理节点并开启轮换
-    if not config.get("proxy_list"):
+
+    # 仅在首次运行（配置文件尚不存在）时写入种子代理节点；
+    # 用户手动清空代理池属于有效操作，空列表必须保持为空，不得复活默认节点
+    if not PROXY_CONFIG_FILE.exists() and not config.get("proxy_list"):
         config["proxy_list"] = default_proxies
         config["rotation"] = True
         config["enabled"] = False  # 默认关闭代理功能，避免没有正确配置前导致网络请求失败
