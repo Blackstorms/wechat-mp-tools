@@ -426,6 +426,7 @@ const AccountsPage = {
                                 <option value="120" ${interval === 120 ? 'selected' : ''}>${this.formatRssIntervalRange(120)}</option>
                                 <option value="360" ${interval === 360 ? 'selected' : ''}>${this.formatRssIntervalRange(360)}</option>
                                 <option value="720" ${interval === 720 ? 'selected' : ''}>${this.formatRssIntervalRange(720)}</option>
+                                <option value="1000" ${interval === 1000 ? 'selected' : ''}>${this.formatRssIntervalRange(1000)}</option>
                                 <option value="1440" ${interval === 1440 ? 'selected' : ''}>${this.formatRssIntervalRange(1440)}</option>
                             </select>
                         </div>
